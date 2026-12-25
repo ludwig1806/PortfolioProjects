@@ -119,6 +119,12 @@ UPDATE vgsales_stagging2
 SET publisher = TRIM(publisher),
 publisher = LOWER(publisher);
 
+-- Check missing Genre and Publisher
+SELECT
+    SUM(CASE WHEN Genre IS NULL OR TRIM(Genre) = '' THEN 1 ELSE 0 END) AS missing_genre,
+    SUM(CASE WHEN Publisher IS NULL OR TRIM(Publisher) = '' THEN 1 ELSE 0 END) AS missing_publisher
+FROM vgsales_stagging2;
+
 -- Check standardized Genre
 SELECT DISTINCT Genre
 FROM vgsales_stagging2
@@ -128,6 +134,21 @@ ORDER BY Genre;
 SELECT DISTINCT Publisher
 FROM vgsales_stagging2
 ORDER BY Publisher;
+
+-- Check missing Name and Platform
+SELECT
+    SUM(CASE WHEN Name IS NULL OR TRIM(Name) = '' THEN 1 ELSE 0 END) AS missing_name,
+    SUM(CASE WHEN Platform IS NULL OR TRIM(Platform) = '' THEN 1 ELSE 0 END) AS missing_platform
+FROM vgsales_stagging2;
+
+-- Display rows with missing Name or Platform
+SELECT *
+FROM vgsales_stagging2
+WHERE Name IS NULL
+    OR TRIM(Name) = ''
+    OR Platform IS NULL
+    OR TRIM(Platform) = ''
+;
 
 -- Check cleaned dataset
 SELECT *
