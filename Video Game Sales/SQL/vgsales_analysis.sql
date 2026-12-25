@@ -102,7 +102,7 @@ FROM vgsales_stagging2
 WHERE `Year` REGEXP '[^0-9]'
    OR `Year` IS NULL
    OR `Year` = '';
-   
+
 SELECT DISTINCT year
 FROM vgsales_stagging2
 ORDER BY year;
@@ -113,16 +113,6 @@ Genre = lower(Genre);
 
 SELECT DISTINCT(Publisher)
 FROM vgsales_stagging2;
-
-# Count Year
-SELECT COUNT(`Year`)
-FROM vgsales_stagging2
-WHERE `year` REGEXP '[^0-9]';
-
-# Show detail data problem
-SELECT *
-FROM vgsales_stagging2
-WHERE `year` REGEXP '[^0-9]';
 
 -- Standardizing Publisher
 UPDATE vgsales_stagging2
