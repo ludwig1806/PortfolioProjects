@@ -16,14 +16,14 @@ FROM vgsales;
 
 SELECT *, 
 ROW_NUMBER() OVER (
-PARTITION BY `Name`, Platform, `Year`, Genre, Publisher, NA_sales, EU_sales, JP_sales, Other_sales, Global_sales)  AS row_num
+PARTITION BY `Name`, Platform, `Year`, Genre, Publisher, NA_sales, EU_sales, JP_sales, Other_sales, Global_sales ORDER BY `Rank`)  AS row_num
 FROM vgsales_stagging;
 
 WITH duplicate_cte AS
 (
 SELECT *, 
 ROW_NUMBER() OVER (
-PARTITION BY `Name`, Platform, `Year`, Genre, Publisher, NA_sales, EU_sales, JP_sales, Other_sales, Global_sales)  AS row_num
+PARTITION BY `Name`, Platform, `Year`, Genre, Publisher, NA_sales, EU_sales, JP_sales, Other_sales, Global_sales ORDER BY `Rank`)  AS row_num
 FROM vgsales_stagging
 )
 SELECT *
@@ -55,7 +55,7 @@ FROM vgsales_stagging2;
 INSERT INTO vgsales_stagging2
 SELECT *, 
 ROW_NUMBER() OVER (
-PARTITION BY `Name`, Platform, `Year`, Genre, Publisher, NA_sales, EU_sales, JP_sales, Other_sales, Global_sales)  AS row_num
+PARTITION BY `Name`, Platform, `Year`, Genre, Publisher, NA_sales, EU_sales, JP_sales, Other_sales, Global_sales ORDER BY `Rank`)  AS row_num
 FROM vgsales_stagging;
 
 DELETE
@@ -164,6 +164,11 @@ UPDATE vgsales_stagging2
 SET publisher = TRIM(publisher),
 publisher = LOWER(publisher);
 
+-- Treat placeholder Publisher values as missing
+UPDATE vgsales_stagging2
+SET Publisher = NULL
+WHERE Publisher IN ('n/a', 'unknown');
+
 -- Check missing Genre and Publisher
 SELECT
     SUM(CASE WHEN Genre IS NULL OR TRIM(Genre) = '' THEN 1 ELSE 0 END) AS missing_genre,
@@ -229,10 +234,10 @@ SELECT
         2
     ) AS calculated_global_sales
 FROM vgsales_stagging2
-WHERE ABS(
+WHERE ROUND(ABS(
     Global_Sales -
     (NA_Sales + EU_Sales + JP_Sales + Other_Sales)
-) > 0.01;
+), 2) > 0.01;
 
 -- Check cleaned dataset
 SELECT *
@@ -443,4 +448,15 @@ SELECT
     ROUND(total_global_sales, 2) AS total_global_sales
 FROM game_summary
 ORDER BY total_global_sales DESC
+LIMIT 10;
+
+-- Games available on the most platforms
+SELECT
+    Name,
+    COUNT(DISTINCT Platform) AS total_platforms,
+    ROUND(SUM(Global_Sales), 2) AS total_global_sales
+FROM vgsales_stagging2
+WHERE Name IS NOT NULL
+GROUP BY Name
+ORDER BY total_platforms DESC, total_global_sales DESC
 LIMIT 10;
