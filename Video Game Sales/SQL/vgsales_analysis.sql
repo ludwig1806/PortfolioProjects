@@ -203,12 +203,24 @@ GROUP BY Year
 ORDER BY Year;
 
 -- Top Games by Sales
-SELECT `Name`,
-	COUNT(*) AS frequency,
-	ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase
-FROM vgsales_stagging2
-GROUP BY Name
-ORDER BY frequency DESC
+WITH game_sales AS (
+    SELECT
+        Name,
+        SUM(Global_Sales) AS total_global_sales
+    FROM vgsales_stagging2
+    WHERE Name IS NOT NULL
+    GROUP BY Name
+)
+SELECT
+    Name,
+    ROUND(total_global_sales, 2) AS total_global_sales,
+    ROUND(
+        100.0 * total_global_sales /
+        NULLIF(SUM(total_global_sales) OVER (), 0),
+        2
+    ) AS sales_percentage
+FROM game_sales
+ORDER BY total_global_sales DESC
 LIMIT 10;
 
 -- Least Games by Sales
