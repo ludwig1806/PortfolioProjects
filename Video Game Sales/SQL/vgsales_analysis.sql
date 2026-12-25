@@ -224,84 +224,111 @@ ORDER BY total_global_sales DESC
 LIMIT 10;
 
 -- Least Games by Sales
-SELECT `Name`,
-	COUNT(*) AS frequency,
-	ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase
+SELECT
+    Name,
+    ROUND(SUM(Global_Sales), 2) AS total_global_sales
 FROM vgsales_stagging2
-WHERE Year IS NOT NULL
+WHERE Name IS NOT NULL
 GROUP BY Name
-ORDER BY persentase ASC
+ORDER BY total_global_sales ASC
 LIMIT 5;
 
 -- Top Platform
-SELECT Platform,
-	COUNT(*) AS frequency,
-	ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase
+SELECT
+    Platform,
+    COUNT(DISTINCT Name) AS total_games,
+    ROUND(SUM(Global_Sales), 2) AS total_global_sales
 FROM vgsales_stagging2
 WHERE Platform IS NOT NULL
 GROUP BY Platform
-ORDER BY persentase DESC
-LIMIT 10;
+ORDER BY total_global_sales DESC
+LIMIT 5;
 
 -- Top Genre
-SELECT Genre,
-	COUNT(*) AS frequency,
-	ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase
+SELECT
+    Genre,
+    COUNT(DISTINCT Name) AS total_games,
+    ROUND(SUM(Global_Sales), 2) AS total_global_sales
 FROM vgsales_stagging2
 WHERE Genre IS NOT NULL
 GROUP BY Genre
-ORDER BY persentase DESC;
+ORDER BY total_global_sales DESC
+LIMIT 5;
 
 -- Top Publisher
-SELECT Publisher,
-	COUNT(*) AS frequency,
-	ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase
+SELECT
+    Publisher,
+    COUNT(DISTINCT Name) AS total_games,
+    ROUND(SUM(Global_Sales), 2) AS total_global_sales
 FROM vgsales_stagging2
 WHERE Publisher IS NOT NULL
 GROUP BY Publisher
-ORDER BY persentase DESC
-LIMIT 10;
+ORDER BY total_global_sales DESC
+LIMIT 5;
 
 -- Top Games per Region
-SELECT `Name`,Platform, NA_Sales
+SELECT
+    Name,
+    ROUND(SUM(NA_Sales), 2) AS total_NA_sales
 FROM vgsales_stagging2
-ORDER BY NA_Sales DESC
+WHERE Name IS NOT NULL
+GROUP BY Name
+ORDER BY total_NA_sales DESC
 LIMIT 5;
 
-SELECT `Name`,Platform, EU_Sales
+SELECT
+    Name,
+    ROUND(SUM(EU_Sales), 2) AS total_EU_sales
 FROM vgsales_stagging2
-ORDER BY EU_Sales DESC
+WHERE Name IS NOT NULL
+GROUP BY Name
+ORDER BY total_EU_sales DESC
 LIMIT 5;
 
-SELECT `Name`,Platform, JP_Sales
+SELECT
+    Name,
+    ROUND(SUM(JP_Sales), 2) AS total_JP_sales
 FROM vgsales_stagging2
-ORDER BY JP_Sales DESC
+WHERE Name IS NOT NULL
+GROUP BY Name
+ORDER BY total_JP_sales DESC
 LIMIT 5;
 
-SELECT `Name`,Platform, Other_Sales
+SELECT
+    Name,
+    ROUND(SUM(Other_Sales), 2) AS total_other_sales
 FROM vgsales_stagging2
-ORDER BY Other_Sales DESC
+WHERE Name IS NOT NULL
+GROUP BY Name
+ORDER BY total_other_sales DESC
 LIMIT 5;
 
 -- Top Global Sales (1980-2016)
-SELECT Name, Platform, Year, Global_Sales,
-	ROUND(100.0 * COUNT(*) / SUM(COUNT(*)) OVER (), 2) AS persentase
+SELECT
+    Name,
+    Platform,
+    Year,
+    ROUND(Global_Sales, 2) AS global_sales
 FROM vgsales_stagging2
-WHERE Year BETWEEN 1980 AND 2016
-GROUP BY Name, Platform, Year, Global_Sales
+WHERE Name IS NOT NULL
+    AND Global_Sales IS NOT NULL
 ORDER BY Global_Sales DESC
 LIMIT 10;
 
-WITH top10 AS (
-    SELECT Name
+WITH game_summary AS (
+    SELECT
+        Name,
+        COUNT(DISTINCT Platform) AS total_platforms,
+        SUM(Global_Sales) AS total_global_sales
     FROM vgsales_stagging2
-    GROUP BY `Name`
-    ORDER BY SUM(Global_Sales) DESC
-    LIMIT 10
+    WHERE Name IS NOT NULL
+    GROUP BY Name
 )
-SELECT Name, COUNT(*) AS freq
-FROM vgsales_stagging2
-WHERE Name IN (SELECT Name FROM top10)
-GROUP BY Name
-ORDER BY freq DESC;
+SELECT
+    Name,
+    total_platforms,
+    ROUND(total_global_sales, 2) AS total_global_sales
+FROM game_summary
+ORDER BY total_global_sales DESC
+LIMIT 10;
 
