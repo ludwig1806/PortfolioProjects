@@ -114,27 +114,12 @@ SELECT *
 FROM vgsales_stagging2
 WHERE `year` REGEXP '[^0-9]';
 
-SELECT *
-FROM vgsales_stagging2
-WHERE `year` LIKE 'N/A';
-
 UPDATE vgsales_stagging2
 SET publisher = TRIM(publisher),
 publisher = lower(publisher);
 
 SELECT *
 FROM vgsales_stagging2;
-
-SELECT COUNT(*) AS invalid_year_count
-FROM vgsales_stagging2
-WHERE year REGEXP '[^0-9]'
-   OR year IS NULL
-   OR year = '';
-
-UPDATE vgsales_stagging2
-SET `Year` = NULL
-WHERE `Year` REGEXP '[^0-9]'
-   OR `Year` = '';
 
 SELECT DISTINCT year
 FROM vgsales_stagging2
@@ -312,6 +297,7 @@ SELECT
 FROM vgsales_stagging2
 WHERE Name IS NOT NULL
     AND Global_Sales IS NOT NULL
+    AND YEAR BETWEEN 1980 AND 2016
 ORDER BY Global_Sales DESC
 LIMIT 10;
 
