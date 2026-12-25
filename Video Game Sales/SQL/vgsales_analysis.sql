@@ -74,7 +74,7 @@ ORDER BY total DESC;
 
 UPDATE vgsales_stagging2
 SET 
-  `Name` = LOWER(TRIM(`Name`));
+  `Name` = TRIM(`Name`);
 
 SELECT Platform, COUNT(Platform)
 FROM vgsales_stagging2
@@ -93,8 +93,16 @@ WHERE year REGEXP '[^0-9]'
 UPDATE vgsales_stagging2
 SET `Year` = NULL
 WHERE `Year` REGEXP '[^0-9]'
-   OR `Year` = '';
+   OR `Year` = ''
+;
 
+-- Validate Year after cleaning
+SELECT COUNT(*) AS remaining_invalid_year
+FROM vgsales_stagging2
+WHERE `Year` REGEXP '[^0-9]'
+   OR `Year` IS NULL
+   OR `Year` = '';
+   
 SELECT DISTINCT year
 FROM vgsales_stagging2
 ORDER BY year;
@@ -106,18 +114,32 @@ Genre = lower(Genre);
 SELECT DISTINCT(Publisher)
 FROM vgsales_stagging2;
 
+# Count Year
 SELECT COUNT(`Year`)
 FROM vgsales_stagging2
 WHERE `year` REGEXP '[^0-9]';
 
+# Show detail data problem
 SELECT *
 FROM vgsales_stagging2
 WHERE `year` REGEXP '[^0-9]';
 
+-- Standardizing Publisher
 UPDATE vgsales_stagging2
 SET publisher = TRIM(publisher),
-publisher = lower(publisher);
+publisher = LOWER(publisher);
 
+-- Check standardized Genre
+SELECT DISTINCT Genre
+FROM vgsales_stagging2
+ORDER BY Genre;
+
+-- Check standardized Publisher
+SELECT DISTINCT Publisher
+FROM vgsales_stagging2
+ORDER BY Publisher;
+
+-- Check cleaned dataset
 SELECT *
 FROM vgsales_stagging2;
 
