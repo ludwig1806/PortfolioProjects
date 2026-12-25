@@ -62,6 +62,40 @@ DELETE
 FROM vgsales_stagging2
 WHERE row_num>1;
 
+-- Validate duplicate removal
+SELECT
+    COUNT(*) AS remaining_duplicate_groups
+FROM (
+    SELECT
+        `Name`,
+        Platform,
+        `Year`,
+        Genre,
+        Publisher,
+        NA_Sales,
+        EU_Sales,
+        JP_Sales,
+        Other_Sales,
+        Global_Sales
+    FROM vgsales_stagging2
+    GROUP BY
+        `Name`,
+        Platform,
+        `Year`,
+        Genre,
+        Publisher,
+        NA_Sales,
+        EU_Sales,
+        JP_Sales,
+        Other_Sales,
+        Global_Sales
+    HAVING COUNT(*) > 1
+) AS duplicate_check;
+
+-- Check total records after duplicate removal
+SELECT COUNT(*) AS total_records
+FROM vgsales_stagging2;
+
 -- Standardizing data
 
 SELECT *
@@ -149,6 +183,45 @@ WHERE Name IS NULL
     OR Platform IS NULL
     OR TRIM(Platform) = ''
 ;
+
+-- Check missing values in Sales columns
+SELECT
+    SUM(CASE WHEN NA_Sales IS NULL THEN 1 ELSE 0 END) AS missing_NA,
+    SUM(CASE WHEN EU_Sales IS NULL THEN 1 ELSE 0 END) AS missing_EU,
+    SUM(CASE WHEN JP_Sales IS NULL THEN 1 ELSE 0 END) AS missing_JP,
+    SUM(CASE WHEN Other_Sales IS NULL THEN 1 ELSE 0 END) AS missing_Other,
+    SUM(CASE WHEN Global_Sales IS NULL THEN 1 ELSE 0 END) AS missing_Global
+FROM vgsales_stagging2;
+
+
+-- Check negative Sales values
+SELECT *
+FROM vgsales_stagging2
+WHERE NA_Sales < 0
+    OR EU_Sales < 0
+    OR JP_Sales < 0
+    OR Other_Sales < 0
+    OR Global_Sales < 0;
+
+
+-- Check regional sales consistency
+SELECT
+    Name,
+    Platform,
+    NA_Sales,
+    EU_Sales,
+    JP_Sales,
+    Other_Sales,
+    Global_Sales,
+    ROUND(
+        NA_Sales + EU_Sales + JP_Sales + Other_Sales,
+        2
+    ) AS calculated_global_sales
+FROM vgsales_stagging2
+WHERE ABS(
+    Global_Sales -
+    (NA_Sales + EU_Sales + JP_Sales + Other_Sales)
+) > 0.01;
 
 -- Check cleaned dataset
 SELECT *
