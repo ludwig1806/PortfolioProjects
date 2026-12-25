@@ -87,7 +87,6 @@ Present the most important findings from the analysis.
 ## 7. Data Visualization
 Include screenshots of the Excel dashboard and relevant charts.
 
-![Excel Dashboard](images/dashboard.png)
 
 ## 8. Repository Structure
 
@@ -96,8 +95,6 @@ Video Game Sales/
 │   └── vgsales_analysis.xlsx
 ├── SQL/
 │   └── vgsales_analysis.sql
-├── images/
-│   └── dashboard.png
 ├── vgsales.csv
 └── README.md
 
