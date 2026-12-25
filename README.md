@@ -1,13 +1,25 @@
-# Data Analysis Portfolio
+# Data Analytics & Business Intelligence Portfolio
 
-Hi! I'm Alexander, an Information Systems graduate from Institut Teknologi Bandung (ITB) with an interest in Data Analytics and Business Intelligence.
+Hi! I'm Alexander, an Information Systems graduate from Institut Teknologi Bandung (ITB), with an interest in Data Analytics and Business Intelligence.
 
-This repository contains my data analysis projects using SQL and Microsoft Excel. These projects demonstrate my experience in data cleaning, data standardization, exploratory data analysis, and extracting insights from datasets.
+Welcome to my portfolio repository! This repository serves as a collection of my data analytics projects, showcasing my learning journey, technical skills, and ability to transform raw data into meaningful insights.
+
+## Areas of Interest
+
+- Data Cleaning & Preparation
+- Exploratory Data Analysis (EDA)
+- Data Visualization
+- Business Intelligence
+- Data Reporting & Dashboard Development
+- Business Insights
 
 ## Tools & Technologies
 
-- **SQL:** Data Cleaning, Data Transformation, CTEs, Window Functions, Joins, and Aggregations
-- **Microsoft Excel:** Data Analysis, Data Organization, and Visualization
+The tools and technologies used across my projects may vary depending on the project requirements.
+
+- **Data Analysis:** SQL, Python, Microsoft Excel
+- **Data Visualization & BI:** Tableau, Power BI
+- **Other Tools:** Additional tools and technologies as I continue learning and developing new projects.
 
 ## Projects
 
@@ -21,7 +33,7 @@ Analyzed video game sales data to explore sales performance across different reg
 - Cleaned and standardized a dataset containing more than 16,000 records.
 - Identified and handled duplicate and inconsistent data.
 - Used SQL queries, CTEs, window functions, and aggregate functions to analyze sales patterns.
-- Used Microsoft Excel to further analyze and visualize the data.
+- Used Microsoft Excel for further analysis and visualization.
 
 [View Project](./Video%20Game%20Sales)
 
@@ -40,6 +52,10 @@ Performed data cleaning and standardization on a housing dataset to improve data
 - Handled missing and inconsistent values.
 
 [View Project](./Nashville%20Housing%20Data)
+
+## About This Portfolio
+
+This portfolio is continuously updated as I explore new tools, develop new projects, and strengthen my data analytics skills.
 
 ## Contact
 
