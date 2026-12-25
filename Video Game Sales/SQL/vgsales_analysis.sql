@@ -231,14 +231,24 @@ SELECT DISTINCT year
 FROM vgsales_stagging2
 ORDER BY year;
 
+-- Convert Year to Integer
 ALTER TABLE vgsales_stagging2
 MODIFY year INT;
 
+-- Remove helper column
 ALTER TABLE vgsales_stagging2
 DROP COLUMN row_num;
 
+-- Final cleaned dataset
 SELECT *
 FROM vgsales_stagging2;
+
+-- Final record count
+SELECT COUNT(*) AS total_cleaned_records
+FROM vgsales_stagging2;
+
+-- Check final table structure
+DESCRIBE vgsales_stagging2;
 
 -- Years with the most game
 SELECT `year`,
