@@ -43,6 +43,7 @@ This project analyzes a video game sales dataset with MySQL and Microsoft Excel 
 - Removed 1 duplicate (all columns identical except `Rank`): *Wii de Asobu: Metroid Prime*.
 - Trimmed `Name`, and trimmed and lowercased `Platform`, `Genre` and `Publisher`.
 - Set invalid `Year` values (`N/A`) to `NULL` (270 records) and converted the column to `INT`.
+- Set placeholder `Publisher` values (`N/A`, `Unknown`) to `NULL` (261 records).
 - Checked for missing and negative values and for regional-vs-global sales consistency.
 
 ### 5.2 Exploratory Data Analysis
@@ -78,7 +79,7 @@ These are interpretations to test further, not proven causes.
 - `Year` is the release year. Sales are totals per game, not sales made during that year.
 - Recent years are incomplete (2017 and 2020 have only 4 records combined), so the drop after 2011 should not be read as proof of a market decline.
 - The data covers VGChartz estimates of unit sales and should not be treated as revenue or as complete digital sales.
-- `Publisher` still contains placeholder values: 58 `N/A` and 203 `Unknown`.
+- `Publisher` is missing for 261 records (originally `N/A` or `Unknown`); they are set to `NULL` in SQL.
 - Regional values do not always add up exactly to `Global_Sales`; differences are at most 0.02M, consistent with rounding.
 
 ## 10. Repository Structure
